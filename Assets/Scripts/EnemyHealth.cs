@@ -9,8 +9,18 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] GameObject dropPrefab;
     [SerializeField, Range(0f, 1f)] float dropChance = 0.25f;
 
+    [Header("Sounds")]
+    [SerializeField] AudioClip[] hitSounds;
+    [SerializeField] AudioClip[] deathSounds;
+    [SerializeField, Range(0f, 1f)] float soundVolume = 0.8f;
+
     // Raised for every hit on any enemy; true when the hit killed it (drives the HUD hit marker)
     public static event System.Action<bool> Hit;
+    // Raised on this enemy only, every time it takes damage (drives the boss health bar)
+    public event System.Action<EnemyHealth> Damaged;
+
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => startinghealth;
 
     private void Awake()
     {
@@ -23,6 +33,8 @@ public class EnemyHealth : MonoBehaviour
 
         currentHealth -= damage;
         Hit?.Invoke(currentHealth <= 0);
+        Damaged?.Invoke(this);
+        SoundFX.Play(currentHealth <= 0 ? deathSounds : hitSounds, transform.position + Vector3.up, soundVolume);
         CheckDeath();
     }
 

@@ -12,6 +12,13 @@ public class Enemy : MonoBehaviour
 
     public bool IsDead { get; private set; }
 
+    // Plays the green teleport effect when spawned (the boss has its own entrance)
+    public virtual bool TeleportsIn => true;
+
+    // Bodies drop to the floor when killed. Enemies whose death animation already handles that
+    // (like the hanging boss) turn this off.
+    protected virtual bool DropBodyOnDeath => true;
+
     protected virtual void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -50,7 +57,7 @@ public class Enemy : MonoBehaviour
         if (hasDeathAnimation) animator.SetTrigger("Die");
         else if (animator) animator.enabled = false;
 
-        StartCoroutine(FallToGround(tumble: !hasDeathAnimation));
+        if (DropBodyOnDeath) StartCoroutine(FallToGround(tumble: !hasDeathAnimation));
         enabled = false;   // stops Update; the fall coroutine keeps running
     }
 

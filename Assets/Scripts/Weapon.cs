@@ -17,6 +17,8 @@ public class Weapon : MonoBehaviour
 
     public void Shoot(WeaponSO weaponSO)
     {
+        SoundFX.Play(weaponSO.ShootSounds, weaponSO.ShootVolume);
+
         if (weaponSO.IsMelee)
         {
             // The hit is resolved by an Animation Event when the blade reaches the crosshair.

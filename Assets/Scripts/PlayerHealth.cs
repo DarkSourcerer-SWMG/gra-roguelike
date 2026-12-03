@@ -6,6 +6,7 @@ public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] int startingHealth = 10;
     [SerializeField] Image healthBarFill;
+    [SerializeField] AudioClip[] hurtSounds;
 
     int currentHealth;
 
@@ -36,6 +37,7 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth -= damage;
         UpdateHealthBar();
+        SoundFX.Play(hurtSounds, 0.8f);
         Damaged?.Invoke(source);
         if (currentHealth <= 0)
         {
@@ -48,8 +50,14 @@ public class PlayerHealth : MonoBehaviour
         healthBarFill.fillAmount = (float)currentHealth / startingHealth;
     }
 
+    bool dead;
+
     void Die()
     {
+        if (dead) return;   // several hits can land in the same frame
+        dead = true;
+        SaveSystem.Data.deaths++;
+        SaveSystem.Save();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

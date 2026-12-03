@@ -17,4 +17,10 @@ public class WeaponSO : ScriptableObject
     public int MagazineSize = 8;
     public float ReloadTime = 1.5f;
 
+    [Header("Sounds")]
+    public AudioClip[] ShootSounds;
+    [Range(0f, 1f)] public float ShootVolume = 0.8f;
+    public AudioClip ReloadStartSound;
+    public AudioClip ReloadEndSound;
+
 }

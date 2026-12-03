@@ -20,6 +20,7 @@ public class Spider : Enemy
     [SerializeField] float landShortOfPlayer = 0.8f;
     [SerializeField] float hitRadius = 1.2f;
     [SerializeField] float leapCooldown = 2f;
+    [SerializeField] AudioClip[] leapSounds;
     Animator animator;
 
     float nextLeapTime;
@@ -82,6 +83,7 @@ public class Spider : Enemy
         agent.velocity = Vector3.zero;
         transform.rotation = Quaternion.LookRotation(DirectionToPlayer());
         animator.SetTrigger("Attack");
+        SoundFX.Play(leapSounds, transform.position, 0.7f, 0.12f);
 
         yield return new WaitForSeconds(leapWindup);
         if (!player) yield break;

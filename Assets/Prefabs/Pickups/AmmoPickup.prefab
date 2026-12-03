@@ -46,8 +46,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 244b826d9482b724d85e89c9c9846a23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponSO: {fileID: 11400000, guid: a20a5c35ac4a4954a93c05641a902d3d, type: 2}
+  weaponSO: {fileID: 0}
   ammount: 12
+  magazines: 1.5
+  pickupSounds:
+  - {fileID: 8300000, guid: 81cf22d0604d3d5499fe2657c8911df3, type: 3}
+  - {fileID: 8300000, guid: 17fa512d092c91346bc3dc0c70d2afdb, type: 3}
+  - {fileID: 8300000, guid: c842831872cd249469d524507f7feb00, type: 3}
+  - {fileID: 8300000, guid: 96feb28d0a2390146a1294475f9e8f6f, type: 3}
 --- !u!65 &6888843887741649839
 BoxCollider:
   m_ObjectHideFlags: 0

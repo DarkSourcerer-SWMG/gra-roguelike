@@ -54,6 +54,7 @@ MonoBehaviour:
   - {fileID: 3367659001567044395, guid: 8c67d0614d43c014c9c741a4dfeff2a8, type: 3}
   - {fileID: 7970918054014258079, guid: a0ff31a97cbd271468eb3090f29de4b7, type: 3}
   - {fileID: 3903549143819445056, guid: 4dd7445c940d7ce4fb8bbfff607112a2, type: 3}
+  bossRoomPrefab: {fileID: 3100368321973243222, guid: 9e91630da0c0a4d498b44fcb2c5225a8, type: 3}
   roomCount: 6
   attemptsPerSlot: 10
   seed: 0

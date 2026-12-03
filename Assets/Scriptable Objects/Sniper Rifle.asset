@@ -12,8 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 531df7ebdc9f81543964fbabb5e54376, type: 3}
   m_Name: Sniper Rifle
   m_EditorClassIdentifier: 
+  IsMelee: 0
+  MeleeRange: 2.5
   WeaponPrefab: {fileID: 2951985812078146131, guid: 1154fe9368435d34b9772d0cd38ccc26, type: 3}
   Damage: 5
   FireRate: 1
   HitVFXPrefab: {fileID: 7435923733474395229, guid: 0b04ad1afc5f72442b16ca21e7d1aba6, type: 3}
   IsAutomatic: 0
+  Icon: {fileID: 0}
+  UsesAmmo: 0
+  MaxAmmo: 36
+  StartingAmmo: 12
+  MagazineSize: 8
+  ReloadTime: 1.5
+  ShootSounds:
+  - {fileID: 8300000, guid: 1f116e4b2b8b08a45938de1fb3809814, type: 3}
+  - {fileID: 8300000, guid: 40184f252d64025468f579ed26167ded, type: 3}
+  - {fileID: 8300000, guid: 1ba975f77051c8a4c93f74774f958588, type: 3}
+  - {fileID: 8300000, guid: d26dbd240f16720478bd0ba1d24d7195, type: 3}
+  ShootVolume: 0.95
+  ReloadStartSound: {fileID: 8300000, guid: 9b7bea23680c93240bbfdcba6b8ad29f, type: 3}
+  ReloadEndSound: {fileID: 8300000, guid: 16b32f5577f90da43a4876bccd7de55f, type: 3}

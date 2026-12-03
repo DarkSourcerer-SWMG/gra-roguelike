@@ -4300,6 +4300,14 @@ MonoBehaviour:
   openingHeight: 2.52
   stowedHeight: 2.75
   doorDuration: 0.6
+  closeSounds:
+  - {fileID: 8300000, guid: 48e6f2f962cb38e4d8e409336492e1e4, type: 3}
+  - {fileID: 8300000, guid: 257957ca3c53c3f4bae3b2d088195a1b, type: 3}
+  - {fileID: 8300000, guid: bea2dd4cd85ff4940a9391de28ecfc49, type: 3}
+  openSounds:
+  - {fileID: 8300000, guid: 02dda23bdfa50d64684c5c40463f1c4d, type: 3}
+  - {fileID: 8300000, guid: cd44c8693d889f34fb9b2a9d81aa33f6, type: 3}
+  - {fileID: 8300000, guid: 542868c69db4a67418ae77e643811608, type: 3}
 --- !u!1 &6094901171154793531
 GameObject:
   m_ObjectHideFlags: 0

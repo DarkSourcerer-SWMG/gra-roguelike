@@ -12,8 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 531df7ebdc9f81543964fbabb5e54376, type: 3}
   m_Name: Machine Gun
   m_EditorClassIdentifier: 
+  IsMelee: 0
+  MeleeRange: 2.5
   WeaponPrefab: {fileID: 6063869639702854928, guid: 27491ff30d9c33942a3ac667391e73f0, type: 3}
   Damage: 1
   FireRate: 0.2
   HitVFXPrefab: {fileID: 7435923733474395229, guid: 0b04ad1afc5f72442b16ca21e7d1aba6, type: 3}
   IsAutomatic: 1
+  Icon: {fileID: 0}
+  UsesAmmo: 0
+  MaxAmmo: 36
+  StartingAmmo: 12
+  MagazineSize: 8
+  ReloadTime: 1.5
+  ShootSounds:
+  - {fileID: 8300000, guid: 653acf5ef63839247a2369fd13d2fb8a, type: 3}
+  - {fileID: 8300000, guid: cbf8a92e673e21b4484a73f2f47df59a, type: 3}
+  - {fileID: 8300000, guid: 4bc8f851cf8d7c8499c46ff732d353c8, type: 3}
+  - {fileID: 8300000, guid: fdee23c172a6e534eabd00caaf3634b2, type: 3}
+  ShootVolume: 0.6
+  ReloadStartSound: {fileID: 8300000, guid: d6015a0b2d125d14f9db968e297ecfde, type: 3}
+  ReloadEndSound: {fileID: 8300000, guid: c4eec3fb311e9244eb1b5344b2f7a2d2, type: 3}

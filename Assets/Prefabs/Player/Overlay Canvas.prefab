@@ -437,6 +437,16 @@ MonoBehaviour:
   killColor: {r: 1, g: 0.2, b: 0.12, a: 1}
   hitDuration: 0.2
   killDuration: 0.4
+  hitSounds:
+  - {fileID: 8300000, guid: 5a970105ae1c96c44b79d5b16fab12f1, type: 3}
+  - {fileID: 8300000, guid: 713e405782237f04b9c5e7baba59d762, type: 3}
+  - {fileID: 8300000, guid: efe485947a2256540b9a9a68a2821757, type: 3}
+  killSounds:
+  - {fileID: 8300000, guid: 71323daa93435034e8d44961bf63cee4, type: 3}
+  - {fileID: 8300000, guid: 3da214f5b6e4fda4ea6bc7ff710ecc6c, type: 3}
+  - {fileID: 8300000, guid: 1e003563a3339a542a598fdaeeb372ca, type: 3}
+  - {fileID: 8300000, guid: f273a45548f0cce479c8ac2b746e81f1, type: 3}
+  - {fileID: 8300000, guid: 1f50ca1245449a6429a45dd8805acd25, type: 3}
   contactsText: {fileID: 2757451046200518783}
   weaponText: {fileID: 3583111591521698998}
 --- !u!1 &2360963780477276359

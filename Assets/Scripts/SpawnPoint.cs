@@ -4,12 +4,16 @@ public class SpawnPoint : MonoBehaviour
 {
     [SerializeField] GameObject[] enemyPrefabs;
     [SerializeField, Range(0f, 1f)] float spawnChance = 1f;
+    [Tooltip("Green teleport effect played when an enemy appears here (leave empty for none).")]
+    [SerializeField] EnemyTeleport teleportEffect;
 
     public GameObject Spawn(Transform parent)
     {
         if (enemyPrefabs.Length == 0 || Random.value > spawnChance) return null;
         GameObject prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
-        return Instantiate(prefab, transform.position, transform.rotation, parent);
+        GameObject enemy = Instantiate(prefab, transform.position, transform.rotation, parent);
+        if (teleportEffect) EnemyTeleport.Play(teleportEffect, enemy);
+        return enemy;
     }
 
     private void OnDrawGizmos()

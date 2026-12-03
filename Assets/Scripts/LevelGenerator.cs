@@ -10,6 +10,8 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] Room startRoom;
     [SerializeField] Room[] roomPrefabs;
     [SerializeField] Room[] corridorPrefabs;
+    [Tooltip("Placed last, behind the open door farthest from the start room. Leave empty for no boss.")]
+    [SerializeField] Room bossRoomPrefab;
     [SerializeField] int roomCount = 6;
     [SerializeField] int attemptsPerSlot = 10;
     [SerializeField] int seed;
@@ -49,6 +51,11 @@ public class LevelGenerator : MonoBehaviour
             Debug.LogWarning($"Only placed {roomsPlaced} of {roomCount} rooms");
         }
 
+        if (bossRoomPrefab && !PlaceBossRoom(start))
+        {
+            Debug.LogWarning("Could not find room for the boss room");
+        }
+
         if (navMeshSurface) navMeshSurface.BuildNavMesh();
 
         if (Application.isPlaying)
@@ -58,7 +65,27 @@ public class LevelGenerator : MonoBehaviour
         }
     }
 
-    bool TryAttachCorridorAndRoom(DoorSlot target)
+    // Tries every unused door, farthest from the start first, until the boss room fits behind one
+    bool PlaceBossRoom(Room start)
+    {
+        List<DoorSlot> candidates = new();
+        foreach (Room room in placedRooms)
+            foreach (DoorSlot slot in room.Slots)
+                if (slot.CanConnect && !slot.IsConnected) candidates.Add(slot);
+
+        Vector3 origin = start.transform.position;
+        candidates.Sort((a, b) => Vector3.Distance(b.transform.position, origin)
+            .CompareTo(Vector3.Distance(a.transform.position, origin)));
+
+        foreach (DoorSlot slot in candidates)
+        {
+            openSlots.Remove(slot);
+            if (TryAttachCorridorAndRoom(slot, new[] { bossRoomPrefab })) return true;
+        }
+        return false;
+    }
+
+    bool TryAttachCorridorAndRoom(DoorSlot target, Room[] rooms = null)
     {
         for (int i = 0; i < attemptsPerSlot; i++)
         {
@@ -71,7 +98,7 @@ public class LevelGenerator : MonoBehaviour
             {
                 if (corridorExit == corridorEntry || !corridorExit.CanConnect) continue;
 
-                Room room = TryPlace(RandomFrom(roomPrefabs), corridorExit, out DoorSlot roomEntry);
+                Room room = TryPlace(RandomFrom(rooms ?? roomPrefabs), corridorExit, out DoorSlot roomEntry);
                 if (!room) continue;
 
                 target.Connect(corridorEntry);

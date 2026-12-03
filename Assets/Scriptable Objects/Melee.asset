@@ -20,3 +20,15 @@ MonoBehaviour:
   HitVFXPrefab: {fileID: 1299070814945766378, guid: c326d773c2260d346b0592cfdc10d5c8, type: 3}
   IsAutomatic: 0
   Icon: {fileID: 21300000, guid: 9430ffff85b7c28459bfc61660199488, type: 3}
+  UsesAmmo: 0
+  MaxAmmo: 36
+  StartingAmmo: 12
+  MagazineSize: 8
+  ReloadTime: 1.5
+  ShootSounds:
+  - {fileID: 8300000, guid: 9a83646e8bc80964484fa7e7ef86f695, type: 3}
+  - {fileID: 8300000, guid: 3d489ec16ded1bd46997466770d38db7, type: 3}
+  - {fileID: 8300000, guid: ff103e5989f8fec429554e4f217d31b4, type: 3}
+  ShootVolume: 0.7
+  ReloadStartSound: {fileID: 0}
+  ReloadEndSound: {fileID: 0}

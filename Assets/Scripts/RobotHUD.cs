@@ -26,6 +26,8 @@ public class RobotHUD : MonoBehaviour
     [SerializeField] Color killColor = new Color(1f, 0.2f, 0.12f);
     [SerializeField] float hitDuration = 0.2f;
     [SerializeField] float killDuration = 0.4f;
+    [SerializeField] AudioClip[] hitSounds;
+    [SerializeField] AudioClip[] killSounds;
 
     [Header("Readouts")]
     [SerializeField] Text contactsText;
@@ -127,6 +129,7 @@ public class RobotHUD : MonoBehaviour
 
     void OnEnemyHit(bool killed)
     {
+        SoundFX.Play(killed ? killSounds : hitSounds, killed ? 0.5f : 0.35f, 0.03f);
         hitLength = killed ? killDuration : hitDuration;
         hitTimer = hitLength;
         if (hitMarker) hitMarker.color = killed ? killColor : hitColor;

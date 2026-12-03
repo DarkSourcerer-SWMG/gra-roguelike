@@ -7,6 +7,7 @@ public class Robot : Enemy
     [SerializeField] int damage = 2;
     [SerializeField] float explodeRange = 1.5f;
     [SerializeField] GameObject explosionVFX;
+    [SerializeField] AudioClip[] explodeSounds;
     
     
 
@@ -24,6 +25,7 @@ public class Robot : Enemy
     void Explode()
     {
         DamagePlayer(damage);
+        SoundFX.Play(explodeSounds, transform.position, 1f);
 
         if (explosionVFX)
         {

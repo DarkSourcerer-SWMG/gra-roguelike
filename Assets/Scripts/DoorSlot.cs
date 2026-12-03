@@ -21,6 +21,10 @@ public class DoorSlot : MonoBehaviour
     [SerializeField] float stowedHeight = 2.75f;
     [SerializeField] float doorDuration = 0.8f;
 
+    [Header("Sounds")]
+    [SerializeField] AudioClip[] closeSounds;
+    [SerializeField] AudioClip[] openSounds;
+
     public DoorSlot ConnectedTo { get; private set; }
     public bool CanConnect => canConnect;
     public bool IsConnected => ConnectedTo != null;
@@ -80,6 +84,10 @@ public class DoorSlot : MonoBehaviour
 
     IEnumerator AnimateShutter(float target)
     {
+        // Only the slot that shows the door plays the sound (both slots of a connection animate)
+        if (ownsDoor && !Mathf.Approximately(closedAmount, target))
+            SoundFX.Play(target > closedAmount ? closeSounds : openSounds, transform.position + Vector3.up * 2f, 0.8f);
+
         while (!Mathf.Approximately(closedAmount, target))
         {
             closedAmount = Mathf.MoveTowards(closedAmount, target, Time.deltaTime / doorDuration);

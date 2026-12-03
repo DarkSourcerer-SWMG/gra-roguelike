@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1781987425726607532}
   - component: {fileID: 7550375315193405597}
   - component: {fileID: 4120415707365334808}
+  - component: {fileID: 286193192666456709}
   m_Layer: 0
   m_Name: RobotGunner
   m_TagString: Untagged
@@ -95,7 +96,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startinghealth: 3
   dropPrefab: {fileID: 7118327255395638837, guid: 09d95d986a620c947b984c71c4db619d, type: 3}
-  dropChance: 0.25
+  dropChance: 0.3
+  hitSounds:
+  - {fileID: 8300000, guid: f4a69e41f4000bd47a7107b79c12f190, type: 3}
+  - {fileID: 8300000, guid: 965d156d3778dc34f95ebdd405383545, type: 3}
+  - {fileID: 8300000, guid: 63b0c5b91a0a6424a9d09c8cb08658d0, type: 3}
+  - {fileID: 8300000, guid: d1eee54df8d944a449546e8941fe3cf7, type: 3}
+  - {fileID: 8300000, guid: 3eaafe687a263664da7b1b8566662157, type: 3}
+  deathSounds:
+  - {fileID: 8300000, guid: 0841c80d7fb209246978c78fe46ee879, type: 3}
+  - {fileID: 8300000, guid: 057c708dc8dc42d42abc07aae89d1478, type: 3}
+  - {fileID: 8300000, guid: 7737ec0e4b707e948a95d40567405ded, type: 3}
+  - {fileID: 8300000, guid: 619e05305f2e5f84da76ceeda5955528, type: 3}
+  - {fileID: 8300000, guid: 57f47c1551aa1294eafc881ee86702d1, type: 3}
+  soundVolume: 0.8
 --- !u!114 &4120415707365334808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,9 +131,57 @@ MonoBehaviour:
   projectilePrefab: {fileID: 5101942941601380799, guid: a94fbc857df37ba459f3204f34ac5b54, type: 3}
   aimHeight: 1.2
   aimSpread: 2
+  shootSounds:
+  - {fileID: 8300000, guid: d839d02616a8e5a4fa5bf2446f593d85, type: 3}
+  - {fileID: 8300000, guid: 75c4bc6ee9dbfaf4489a95da3ba495f9, type: 3}
+  - {fileID: 8300000, guid: 1176cafadf4c5c94e895ccc45b94e771, type: 3}
+  - {fileID: 8300000, guid: d6bc894aa9ffff648a3a2f2e049b1201, type: 3}
+  - {fileID: 8300000, guid: 78a0d32f25ac52e4aa4368f1a3ab63c4, type: 3}
   preferredDistance: 8
   strafeAngle: 35
   turnSpeed: 360
+--- !u!114 &286193192666456709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2743712775480163376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68b247ee84b1aca42ad16708a4a8e3c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  footfallSounds:
+  - {fileID: 8300000, guid: 8c763a4d7eb63934b8a7b923e81e28c5, type: 3}
+  - {fileID: 8300000, guid: b277d8b7b0ae72c429218b28ac1959ba, type: 3}
+  - {fileID: 8300000, guid: 598cf4c9841ddf2428f3dccf0947f496, type: 3}
+  - {fileID: 8300000, guid: f5916d3fa04615a489424a2b34d6b538, type: 3}
+  - {fileID: 8300000, guid: 9b0f90bd93ac1074b9544aeb723f2fa0, type: 3}
+  clankSounds:
+  - {fileID: 8300000, guid: d6a81b4b4a4c37148afc77946391d992, type: 3}
+  - {fileID: 8300000, guid: c092af405529e7a4e81cab7006826859, type: 3}
+  - {fileID: 8300000, guid: a588d7856cdb1aa4990789c9e2d2d67b, type: 3}
+  - {fileID: 8300000, guid: 1318497dfc44045468a52b8e74aaf6ee, type: 3}
+  - {fileID: 8300000, guid: b9d8849b256828847a424f8f6980ab0e, type: 3}
+  servoSounds:
+  - {fileID: 8300000, guid: 96abcc92c599ea248834c1cff95805fa, type: 3}
+  - {fileID: 8300000, guid: 9a2da31103ee2a146b7d25d89b1cef39, type: 3}
+  - {fileID: 8300000, guid: 167ac5ef09136284bbf0d90364a0bcb0, type: 3}
+  - {fileID: 8300000, guid: 57b0c6b9131290548b3287ced9ff18cc, type: 3}
+  hissSounds:
+  - {fileID: 8300000, guid: d564350e7132c7f4c8bab65770edbdef, type: 3}
+  - {fileID: 8300000, guid: e891657650cf8754f8f05b230ec66a25, type: 3}
+  stepDistance: 1.1
+  volume: 0.75
+  servoVolume: 0.35
+  pitch: 0.8
+  hissChance: 0.25
+  flat2D: 0
+  hearingDistance: 30
+  walkLoop: {fileID: 0}
+  walkLoopSpeed: 6
+  hoverLoop: {fileID: 0}
 --- !u!1 &7927354989831497161
 GameObject:
   m_ObjectHideFlags: 0

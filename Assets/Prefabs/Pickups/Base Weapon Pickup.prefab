@@ -70,6 +70,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponSO: {fileID: 0}
+  pickupSounds:
+  - {fileID: 8300000, guid: 11efc757b1179464dbc709b103597182, type: 3}
+  - {fileID: 8300000, guid: aa4e5b22046da9f42a4ac33e0d17ce05, type: 3}
+  - {fileID: 8300000, guid: 4d26a94e74f14f549b24f9ead7850766, type: 3}
+  - {fileID: 8300000, guid: e7267b6c5855db64aa672ba09a672eba, type: 3}
+  - {fileID: 8300000, guid: f0b9dc9a808fc5a44a5a93c2354b11b4, type: 3}
+  - {fileID: 8300000, guid: b402aec36d5cf834bb1ddf0971aadd29, type: 3}
+  - {fileID: 8300000, guid: 6d3784390437d0441a6005dc71fc76dd, type: 3}
+  - {fileID: 8300000, guid: 3acda0c2f5707764498e5877121c2ff5, type: 3}
+  - {fileID: 8300000, guid: 76dddffc7ad13894e90c7e002fcc24d8, type: 3}
 --- !u!1 &3784529568942021526
 GameObject:
   m_ObjectHideFlags: 0

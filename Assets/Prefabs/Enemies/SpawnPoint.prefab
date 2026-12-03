@@ -48,3 +48,4 @@ MonoBehaviour:
   - {fileID: 2743712775480163376, guid: 948c781b20e64584c8c418b7bda412f5, type: 3}
   - {fileID: 1345061331093203803, guid: 73ca807f475175c41915b9170b102aef, type: 3}
   spawnChance: 1
+  teleportEffect: {fileID: 7191572326469744002, guid: 87d4fbe951b1045428401d140b1651d1, type: 3}

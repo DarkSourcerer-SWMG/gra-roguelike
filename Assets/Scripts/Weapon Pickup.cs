@@ -3,6 +3,7 @@ using UnityEngine;
 public class WeaponPickup : MonoBehaviour
 {
     [SerializeField] WeaponSO weaponSO;
+    [SerializeField] AudioClip[] pickupSounds;
 
     const string PLAYER_STRING = "Player";
 
@@ -12,6 +13,7 @@ public class WeaponPickup : MonoBehaviour
         {
             ActiveWeapon activeWeapon = other.GetComponentInChildren<ActiveWeapon>();
             activeWeapon.SwitchWeapon(weaponSO);
+            SoundFX.Play(pickupSounds, 0.7f);
             Destroy(this.gameObject);
         }
     }

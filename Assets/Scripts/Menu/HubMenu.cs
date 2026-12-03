@@ -44,7 +44,8 @@ public class HubMenu : MonoBehaviour
             int index = i;
             worldButtons[i].onClick.AddListener(() => Select(index));
             Text label = worldButtons[i].GetComponentInChildren<Text>();
-            if (label) label.text = (worlds[i].unlocked ? "" : "[LOCKED] ") + worlds[i].displayName.ToUpperInvariant();
+            string tag = !IsUnlocked(i) ? "[LOCKED] " : IsCleared(i) ? "[CLEARED] " : "";
+            if (label) label.text = tag + worlds[i].displayName.ToUpperInvariant();
         }
         deployButton.onClick.AddListener(Deploy);
         backButton.onClick.AddListener(Back);
@@ -59,16 +60,20 @@ public class HubMenu : MonoBehaviour
         selected = index;
         World world = worlds[index];
         worldName.text = world.displayName.ToUpperInvariant();
-        worldStatus.text = world.unlocked ? "STATUS: CLEARED FOR DEPLOYMENT" : "STATUS: NO LANDING ZONE (LOCKED)";
-        worldStatus.color = world.unlocked ? selectedColor : lockedColor;
+        bool deployable = CanDeploy(index);
+        worldStatus.text = !IsUnlocked(index) ? "STATUS: NO LANDING ZONE (LOCKED)"
+                         : !deployable ? "STATUS: COORDINATES RECEIVED // LANDING ZONE OFFLINE"
+                         : IsCleared(index) ? "STATUS: SECTOR CLEARED // REDEPLOY AVAILABLE"
+                         : "STATUS: CLEARED FOR DEPLOYMENT";
+        worldStatus.color = deployable ? selectedColor : lockedColor;
         worldDescription.text = world.description;
-        deployButton.interactable = world.unlocked;
+        deployButton.interactable = deployable;
 
         for (int i = 0; i < worldButtons.Length && i < worlds.Length; i++)
         {
             Text label = worldButtons[i].GetComponentInChildren<Text>();
             if (!label) continue;
-            label.color = !worlds[i].unlocked ? lockedColor : (i == index ? selectedColor : normalColor);
+            label.color = !IsUnlocked(i) ? lockedColor : (i == index ? selectedColor : normalColor);
         }
         if (planetView) planetView.Show(world.planetId);
     }
@@ -76,10 +81,17 @@ public class HubMenu : MonoBehaviour
     void Deploy()
     {
         World world = worlds[selected];
-        if (leaving || !world.unlocked) return;
+        if (leaving || !CanDeploy(selected)) return;
         leaving = true;
+        SaveSystem.Data.runs++;
+        SaveSystem.Save();
         StartCoroutine(MenuShared.FadeAndLoad(fade, world.sceneName, 1.2f));
     }
+
+    // A world is open if it starts unlocked or the world before it has been cleared (beat its boss)
+    bool IsUnlocked(int i) => worlds[i].unlocked || (i > 0 && SaveSystem.IsCleared(worlds[i - 1].sceneName));
+    bool IsCleared(int i) => SaveSystem.IsCleared(worlds[i].sceneName);
+    bool CanDeploy(int i) => IsUnlocked(i) && !string.IsNullOrEmpty(worlds[i].sceneName);
 
     void Back()
     {

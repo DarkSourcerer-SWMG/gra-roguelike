@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 6618248401180553380}
   - component: {fileID: 5421708006763598292}
   - component: {fileID: 701409019989118768}
+  - component: {fileID: 2735251091786265318}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -128,6 +129,8 @@ MonoBehaviour:
   jump: 0
   sprint: 0
   shoot: 0
+  switchWeapon: 0
+  reload: 0
   analogMovement: 0
   cursorLocked: 1
   cursorInputForLook: 1
@@ -261,6 +264,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingHealth: 10
   healthBarFill: {fileID: 0}
+  hurtSounds:
+  - {fileID: 8300000, guid: b478ff377e955824f8c8803631505104, type: 3}
+  - {fileID: 8300000, guid: 0da0ef698948fae4f8cb9bd5ac7d8910, type: 3}
+  - {fileID: 8300000, guid: 6fbee9f612eb4e24ab01c92e3f6d018a, type: 3}
+  - {fileID: 8300000, guid: 510b7414c859aad4f9ad92285492118f, type: 3}
+  - {fileID: 8300000, guid: 5811ad9886d5dec469c399b8ae48cec5, type: 3}
+--- !u!114 &2735251091786265318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956153470409683978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68b247ee84b1aca42ad16708a4a8e3c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  footfallSounds: []
+  clankSounds: []
+  servoSounds: []
+  hissSounds:
+  - {fileID: 8300000, guid: d564350e7132c7f4c8bab65770edbdef, type: 3}
+  - {fileID: 8300000, guid: e891657650cf8754f8f05b230ec66a25, type: 3}
+  stepDistance: 1.9
+  volume: 0.35
+  servoVolume: 0
+  pitch: 1
+  hissChance: 0
+  flat2D: 1
+  hearingDistance: 30
+  walkLoop: {fileID: 8300000, guid: cc04a755487e10649a1bfd09d6290c10, type: 3}
+  walkLoopSpeed: 6
+  hoverLoop: {fileID: 0}
 --- !u!1 &2844090718089921220
 GameObject:
   m_ObjectHideFlags: 0
@@ -440,6 +477,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponSO: {fileID: 11400000, guid: 0c97ca39ac405e5489865070c484a625, type: 2}
+  weapons: []
+  emptySounds:
+  - {fileID: 8300000, guid: b17adbf5883477d48af45dc6c08972de, type: 3}
+  - {fileID: 8300000, guid: 890cf4612caa7a649a8a6e971f28ff05, type: 3}
+  - {fileID: 8300000, guid: 99cff749f3a8c584ca55c3ad3f7329e4, type: 3}
+  - {fileID: 8300000, guid: a3b74aa227b976a449a7ed6d6b24c6e2, type: 3}
+  - {fileID: 8300000, guid: 9d46276404914e041a4a607e69656df8, type: 3}
+  switchSounds:
+  - {fileID: 8300000, guid: 51076e84560f70b45a6830a8d1f526ca, type: 3}
+  - {fileID: 8300000, guid: ae40c04fd3f87ec40967b5e167400928, type: 3}
+  - {fileID: 8300000, guid: 9051ccd5d3886fe4c9136792c2e13ea3, type: 3}
+  - {fileID: 8300000, guid: c4eec3fb311e9244eb1b5344b2f7a2d2, type: 3}
+  - {fileID: 8300000, guid: 16b32f5577f90da43a4876bccd7de55f, type: 3}
+  - {fileID: 8300000, guid: a80e6569f50b46541aaf7e5a8c3b200d, type: 3}
+  - {fileID: 8300000, guid: ef2a24305a23ca64a8894a3492c9b413, type: 3}
 --- !u!1 &8856243280530118076
 GameObject:
   m_ObjectHideFlags: 0

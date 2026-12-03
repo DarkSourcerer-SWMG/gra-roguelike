@@ -14,6 +14,7 @@ public class RobotGunner : Enemy
     [SerializeField] EnemyProjectile projectilePrefab;
     [SerializeField] float aimHeight = 1.2f;   // aim at the player's chest, not their feet
     [SerializeField] float aimSpread = 2f;     // degrees of random inaccuracy
+    [SerializeField] AudioClip[] shootSounds;
 
     [Header("Movement")]
     [SerializeField] float preferredDistance = 8f;
@@ -94,6 +95,7 @@ public class RobotGunner : Enemy
 
         EnemyProjectile projectile = Instantiate(projectilePrefab, muzzle.position, aim * spread);
         projectile.Launch(damage, transform.position);
+        SoundFX.Play(shootSounds, muzzle.position, 0.7f);
     }
 
     void PickStrafePoint()

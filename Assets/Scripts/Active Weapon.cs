@@ -9,12 +9,19 @@ public class ActiveWeapon : MonoBehaviour
     [SerializeField] WeaponSO weaponSO;
     [Tooltip("Weapons the player can scroll through. Pickups add to this list.")]
     [SerializeField] List<WeaponSO> weapons = new List<WeaponSO>();
+    [Header("Sounds")]
+    [SerializeField] AudioClip[] emptySounds;
+    [SerializeField] AudioClip[] switchSounds;
+
+    public WeaponSO CurrentWeapon => weaponSO;
+    public IReadOnlyList<WeaponSO> Weapons => weapons;
 
     public event System.Action<IReadOnlyList<WeaponSO>, int> WeaponsChanged;
     public event System.Action<int, int> AmmoChanged;
     readonly Dictionary<WeaponSO, int> ammo = new Dictionary<WeaponSO, int>();
     readonly Dictionary<WeaponSO, int> magazine = new Dictionary<WeaponSO, int>();
     Coroutine reloadRoutine;
+    AudioSource reloadSound;
     Animator animator;
     StarterAssetsInputs starterAssetsInputs;
     Weapon currentWeapon;
@@ -56,6 +63,8 @@ public class ActiveWeapon : MonoBehaviour
         {
             StopCoroutine(reloadRoutine);
             reloadRoutine = null;
+            // Cut the reload sound off with the reload (long single-clip reloads would keep playing)
+            if (reloadSound && reloadSound.isPlaying) reloadSound.Stop();
         }
 
         if (!weapons.Contains(weaponSO)) weapons.Add(weaponSO);
@@ -86,6 +95,7 @@ public class ActiveWeapon : MonoBehaviour
         int direction = scroll > 0f ? 1 : -1;
         int newIndex = (currentWeaponIndex + direction + weapons.Count) % weapons.Count;
         SwitchWeapon(weapons[newIndex]);
+        SoundFX.Play(switchSounds, 0.5f);
     }
 
     void HandleShoot()
@@ -98,6 +108,7 @@ public class ActiveWeapon : MonoBehaviour
         {
             if(weaponSO.UsesAmmo && GetMagazine(weaponSO) <= 0)
             {
+                if (GetAmmo(weaponSO) <= 0) SoundFX.Play(emptySounds, 0.6f);   // dry fire: nothing left to reload
                 TryReload();
                 starterAssetsInputs.ShootInput(false);
                 return;
@@ -157,7 +168,10 @@ public class ActiveWeapon : MonoBehaviour
     IEnumerator ReloadRoutine(WeaponSO weapon)
     {
         currentWeapon.PlayReload();
+        reloadSound = SoundFX.Play(weapon.ReloadStartSound, null, 0.6f);
         yield return new WaitForSeconds(weapon.ReloadTime);
+        SoundFX.Play(weapon.ReloadEndSound, null, 0.6f);
+        reloadSound = null;
 
         int needed = weapon.MagazineSize - GetMagazine(weapon);
         int taken = Mathf.Min(needed, GetAmmo(weapon));

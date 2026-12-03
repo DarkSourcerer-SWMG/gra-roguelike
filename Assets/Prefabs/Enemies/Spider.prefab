@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 856009571847306367}
   - component: {fileID: 6345867833776314942}
   - component: {fileID: 8738805705788414673}
+  - component: {fileID: 4631594070180938209}
   m_Layer: 0
   m_Name: Spider
   m_TagString: Untagged
@@ -93,7 +94,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startinghealth: 2
   dropPrefab: {fileID: 7118327255395638837, guid: 09d95d986a620c947b984c71c4db619d, type: 3}
-  dropChance: 0.25
+  dropChance: 0.3
+  hitSounds:
+  - {fileID: 8300000, guid: f4a69e41f4000bd47a7107b79c12f190, type: 3}
+  - {fileID: 8300000, guid: 965d156d3778dc34f95ebdd405383545, type: 3}
+  - {fileID: 8300000, guid: 63b0c5b91a0a6424a9d09c8cb08658d0, type: 3}
+  - {fileID: 8300000, guid: d1eee54df8d944a449546e8941fe3cf7, type: 3}
+  - {fileID: 8300000, guid: 3eaafe687a263664da7b1b8566662157, type: 3}
+  deathSounds:
+  - {fileID: 8300000, guid: 0841c80d7fb209246978c78fe46ee879, type: 3}
+  - {fileID: 8300000, guid: 057c708dc8dc42d42abc07aae89d1478, type: 3}
+  - {fileID: 8300000, guid: 7737ec0e4b707e948a95d40567405ded, type: 3}
+  - {fileID: 8300000, guid: 619e05305f2e5f84da76ceeda5955528, type: 3}
+  - {fileID: 8300000, guid: 57f47c1551aa1294eafc881ee86702d1, type: 3}
+  soundVolume: 0.8
 --- !u!114 &8738805705788414673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,6 +132,45 @@ MonoBehaviour:
   landShortOfPlayer: 0.8
   hitRadius: 1.2
   leapCooldown: 2
+  leapSounds:
+  - {fileID: 8300000, guid: 7a0986f34cee3294e8ecd754447f10d2, type: 3}
+  - {fileID: 8300000, guid: fee92cab167f7f048a8fa6cda5ec17e5, type: 3}
+--- !u!114 &4631594070180938209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345061331093203803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68b247ee84b1aca42ad16708a4a8e3c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  footfallSounds: []
+  clankSounds:
+  - {fileID: 8300000, guid: bddf5c3e9702f854e8466c255b5ada26, type: 3}
+  - {fileID: 8300000, guid: d6015a0b2d125d14f9db968e297ecfde, type: 3}
+  - {fileID: 8300000, guid: 9b7bea23680c93240bbfdcba6b8ad29f, type: 3}
+  - {fileID: 8300000, guid: e41124f568cc7d04eb5a64103d1ac2f0, type: 3}
+  - {fileID: 8300000, guid: 4453608d0914a6648b18133d09edd80a, type: 3}
+  servoSounds:
+  - {fileID: 8300000, guid: 1e780a82df5df254bb1e07c350d25774, type: 3}
+  - {fileID: 8300000, guid: f9b992a8ac7046d4fb9f1fa01026a1a8, type: 3}
+  - {fileID: 8300000, guid: 55858b247c2bac64ab4023f2e473400f, type: 3}
+  hissSounds:
+  - {fileID: 8300000, guid: d564350e7132c7f4c8bab65770edbdef, type: 3}
+  - {fileID: 8300000, guid: e891657650cf8754f8f05b230ec66a25, type: 3}
+  stepDistance: 0.45
+  volume: 0.3
+  servoVolume: 0.18
+  pitch: 1.5
+  hissChance: 0
+  flat2D: 0
+  hearingDistance: 30
+  walkLoop: {fileID: 0}
+  walkLoopSpeed: 6
+  hoverLoop: {fileID: 0}
 --- !u!1 &2321020356523099968
 GameObject:
   m_ObjectHideFlags: 0

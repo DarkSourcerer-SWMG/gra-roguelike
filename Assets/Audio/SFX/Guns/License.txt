@@ -1,0 +1,11 @@
+Gunshot recordings from "The Free Firearm Sound Library" (Prepared SFX Library)
+https://opengameart.org/content/the-free-firearm-sound-library  /  http://freefirearmsfx.com
+
+License: CC0 - "Our team holds CC0 NO RIGHTS RESERVED for this library. It may be used without
+royalty or credit ... for any application, personal or professional."
+
+Used here (cut to single shots, converted to 48 kHz / 16-bit):
+  Pistol_01-03      Walther PPQ, near distance (X_39P.wav)
+  Pistol_04-05      1911 .45, near distance (A_42P.wav)
+  MachineGun_01-04  AK-47 single shots, near distance (C_28P.wav)
+  Sniper_01-04      Mosin Nagant, near distance (M_21P.wav)

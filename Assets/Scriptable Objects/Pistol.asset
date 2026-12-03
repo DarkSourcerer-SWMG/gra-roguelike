@@ -25,3 +25,8 @@ MonoBehaviour:
   StartingAmmo: 12
   MagazineSize: 8
   ReloadTime: 2.1
+  ShootSounds:
+  - {fileID: 8300000, guid: aca517d5850374b45be3f10d295b6871, type: 3}
+  ShootVolume: 0.5
+  ReloadStartSound: {fileID: 8300000, guid: da0c096a608fc3d4daaa29e968747067, type: 3}
+  ReloadEndSound: {fileID: 0}
